@@ -45,7 +45,7 @@ A modern, responsive, dark-glassmorphism weather application built with **React 
 ## Project Structure
 
 ```text
-skycast/
+Skycast/
 ├── docs/
 │   └── preview.jpg
 ├── index.html
@@ -85,7 +85,6 @@ skycast/
 ### Installation
 
 ```bash
-cd skycast
 npm install
 ```
 
