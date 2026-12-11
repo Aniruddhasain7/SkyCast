@@ -57,12 +57,9 @@ export async function searchCities(query, signal) {
     id: item.id ?? `${item.latitude}_${item.longitude}`,
     name: item.name,
     country: item.country || '',
-    countryCode: item.country_code || '',
     admin1: item.admin1 || '',
     latitude: item.latitude,
     longitude: item.longitude,
-    timezone: item.timezone || 'auto',
-    population: item.population || 0,
   }));
 }
 
@@ -133,14 +130,10 @@ export async function fetchWeatherForecast(location, signal) {
     ].join(','),
     hourly: [
       'temperature_2m',
-      'relative_humidity_2m',
-      'apparent_temperature',
       'precipitation_probability',
-      'precipitation',
       'weather_code',
       'visibility',
       'uv_index',
-      'wind_speed_10m',
       'is_day',
     ].join(','),
     daily: [
@@ -191,14 +184,8 @@ function normalizeForecastResponse(raw, location) {
     hourlyForecast.push({
       time: hourlyTimes[i],
       tempC: hourly.temperature_2m?.[i] ?? null,
-      feelsLikeC: hourly.apparent_temperature?.[i] ?? null,
-      humidity: hourly.relative_humidity_2m?.[i] ?? null,
       precipProb: hourly.precipitation_probability?.[i] ?? null,
-      precipitation: hourly.precipitation?.[i] ?? null,
       weatherCode: hourly.weather_code?.[i] ?? 0,
-      visibility: hourly.visibility?.[i] ?? null,
-      uvIndex: hourly.uv_index?.[i] ?? null,
-      windSpeed: hourly.wind_speed_10m?.[i] ?? null,
       isDay: hourly.is_day?.[i] ?? 1,
       isNow: i === startHourIndex,
     });
@@ -233,9 +220,7 @@ function normalizeForecastResponse(raw, location) {
     location: {
       ...location,
       name: resolvedName,
-      timezone: raw.timezone || 'UTC',
       timezoneAbbreviation: raw.timezone_abbreviation || '',
-      elevation: raw.elevation ?? null,
     },
     current: {
       time: current.time,

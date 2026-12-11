@@ -189,61 +189,21 @@ function getCategoryTheme(category, isDay) {
   switch (category) {
     case 'clear':
       return isDay
-        ? {
-            orbPrimary: 'from-cyan-400/12 via-zinc-700/10 to-transparent',
-            orbSecondary: 'from-amber-400/10 via-zinc-800/10 to-transparent',
-            badge: 'bg-cyan-400/12 text-cyan-200 border-cyan-400/25',
-            accentText: 'text-cyan-300',
-          }
-        : {
-            orbPrimary: 'from-zinc-500/14 via-indigo-500/10 to-transparent',
-            orbSecondary: 'from-cyan-500/10 via-zinc-800/10 to-transparent',
-            badge: 'bg-indigo-400/12 text-indigo-200 border-indigo-400/25',
-            accentText: 'text-indigo-300',
-          };
+        ? { badge: 'bg-cyan-400/12 text-cyan-200 border-cyan-400/25' }
+        : { badge: 'bg-indigo-400/12 text-indigo-200 border-indigo-400/25' };
     case 'partly-cloudy':
-      return {
-        orbPrimary: 'from-zinc-400/12 via-sky-500/10 to-transparent',
-        orbSecondary: 'from-purple-500/10 via-zinc-800/10 to-transparent',
-        badge: 'bg-sky-400/12 text-sky-200 border-sky-400/25',
-        accentText: 'text-sky-300',
-      };
+      return { badge: 'bg-sky-400/12 text-sky-200 border-sky-400/25' };
     case 'cloudy':
     case 'fog':
-      return {
-        orbPrimary: 'from-zinc-400/12 via-neutral-600/10 to-transparent',
-        orbSecondary: 'from-zinc-600/12 via-neutral-800/10 to-transparent',
-        badge: 'bg-white/10 text-zinc-200 border-white/20',
-        accentText: 'text-zinc-300',
-      };
+      return { badge: 'bg-white/10 text-zinc-200 border-white/20' };
     case 'drizzle':
     case 'rain':
-      return {
-        orbPrimary: 'from-sky-500/14 via-zinc-700/10 to-transparent',
-        orbSecondary: 'from-zinc-600/12 via-indigo-900/10 to-transparent',
-        badge: 'bg-sky-400/12 text-sky-200 border-sky-400/25',
-        accentText: 'text-sky-300',
-      };
+      return { badge: 'bg-sky-400/12 text-sky-200 border-sky-400/25' };
     case 'snow':
-      return {
-        orbPrimary: 'from-white/10 via-cyan-300/10 to-transparent',
-        orbSecondary: 'from-zinc-400/10 via-zinc-700/10 to-transparent',
-        badge: 'bg-white/12 text-zinc-100 border-white/25',
-        accentText: 'text-zinc-100',
-      };
+      return { badge: 'bg-white/12 text-zinc-100 border-white/25' };
     case 'thunderstorm':
-      return {
-        orbPrimary: 'from-purple-500/16 via-zinc-800/12 to-transparent',
-        orbSecondary: 'from-cyan-500/10 via-zinc-900/12 to-transparent',
-        badge: 'bg-purple-400/15 text-purple-200 border-purple-400/25',
-        accentText: 'text-purple-300',
-      };
+      return { badge: 'bg-purple-400/15 text-purple-200 border-purple-400/25' };
     default:
-      return {
-        orbPrimary: 'from-zinc-400/12 via-neutral-700/10 to-transparent',
-        orbSecondary: 'from-zinc-600/10 via-neutral-800/10 to-transparent',
-        badge: 'bg-white/10 text-zinc-200 border-white/20',
-        accentText: 'text-cyan-300',
-      };
+      return { badge: 'bg-white/10 text-zinc-200 border-white/20' };
   }
 }

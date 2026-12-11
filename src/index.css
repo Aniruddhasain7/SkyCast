@@ -223,19 +223,6 @@
   animation: iconSnowFlake 2.3s ease-in-out infinite;
 }
 
-@keyframes auroraDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  33% {
-    transform: translate3d(28px, -18px, 0) scale(1.06);
-  }
-  66% {
-    transform: translate3d(-22px, 14px, 0) scale(0.96);
-  }
-}
-
 @keyframes twinkleStar {
   0%,
   100% {
@@ -276,10 +263,6 @@
     transform: translateX(4%);
     opacity: 0.38;
   }
-}
-
-.animate-aurora {
-  animation: auroraDrift 18s ease-in-out infinite;
 }
 
 .animate-star {
@@ -323,7 +306,6 @@
   .animate-icon-rain,
   .animate-snow-bg,
   .animate-icon-snow,
-  .animate-aurora,
   .animate-star,
   .animate-lightning,
   .animate-fog,
