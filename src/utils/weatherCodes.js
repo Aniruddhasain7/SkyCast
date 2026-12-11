@@ -1,8 +1,3 @@
-/**
- * WMO Weather interpretation codes (WW) used by Open-Meteo.
- * Maps every standard WMO code (0-99) to display metadata and visual effect categories.
- */
-
 const WMO_CODE_MAP = {
   0: {
     label: 'Clear Sky',

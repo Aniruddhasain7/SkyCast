@@ -18,11 +18,9 @@ export default function CurrentWeatherCard({ location, current, unit }) {
       className="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-8"
       aria-label="Current weather conditions"
     >
-      {/* Subtle corner glow inside hero card */}
       <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-gradient-to-br from-white/10 via-cyan-400/10 to-transparent blur-2xl" />
 
       <div className="relative flex flex-col justify-between gap-6">
-        {/* Location & Condition Badge */}
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -56,7 +54,6 @@ export default function CurrentWeatherCard({ location, current, unit }) {
           </span>
         </div>
 
-        {/* Main Temperature + Animated Illustration */}
         <div className="flex items-center justify-between gap-4 py-2">
           <div>
             <div className="flex items-start">
@@ -86,7 +83,6 @@ export default function CurrentWeatherCard({ location, current, unit }) {
           />
         </div>
 
-        {/* Feels Like & Today's High / Low */}
         <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
             <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">

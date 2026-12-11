@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { CloudSun, LocateFixed, Loader2, RefreshCw } from 'lucide-react';
+import { LocateFixed, Loader2, RefreshCw } from 'lucide-react';
+import skycastLogo from '../assets/logo.png';
 import SearchBar from './SearchBar';
 
 export default function HeaderBar({
@@ -20,7 +21,6 @@ export default function HeaderBar({
 
   return (
     <header className="relative z-40 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      {/* Brand + Mobile Quick Controls */}
       <div className="flex items-center justify-between gap-3">
         <motion.button
           type="button"
@@ -30,8 +30,12 @@ export default function HeaderBar({
           className="group flex items-center gap-3 text-left focus:outline-none"
           title="SkyCast Home"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-black/90 shadow-lg shadow-black/70 ring-1 ring-inset ring-white/10 transition-transform group-hover:scale-105">
-            <CloudSun className="h-6 w-6 text-cyan-300" />
+          <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-black/90 shadow-lg shadow-black/70 ring-1 ring-inset ring-white/10 transition-transform group-hover:scale-105">
+            <img
+              src={skycastLogo}
+              alt="SkyCast logo"
+              className="h-full w-full object-cover"
+            />
           </div>
           <div>
             <h1 className="bg-gradient-to-r from-white via-sky-100 to-cyan-300 bg-clip-text text-lg font-bold tracking-tight text-transparent sm:text-xl">
@@ -43,7 +47,6 @@ export default function HeaderBar({
           </div>
         </motion.button>
 
-        {/* Compact controls visible on mobile/tablet */}
         <div className="flex items-center gap-2 lg:hidden">
           <UnitToggle unit={unit} onToggle={onToggleUnit} />
           {hasWeather && (
@@ -52,7 +55,6 @@ export default function HeaderBar({
         </div>
       </div>
 
-      {/* Search + Action Controls */}
       <div className="flex flex-1 flex-col gap-2.5 sm:flex-row sm:items-center lg:max-w-2xl lg:justify-end">
         <div className="flex-1">
           <SearchBar onSelectCity={onSelectCity} />

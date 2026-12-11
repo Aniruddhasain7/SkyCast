@@ -98,7 +98,6 @@ export function App() {
     []
   );
 
-  // Initial load if a city was persisted in localStorage
   useEffect(() => {
     const initialCity = loadLastCity();
     if (!initialCity) return undefined;
@@ -270,7 +269,6 @@ export function App() {
                   transition={{ duration: 0.3 }}
                   className="space-y-6"
                 >
-                  {/* Top Grid: Hero Current Weather + Metrics & Sun Cycle */}
                   <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                     <div className="lg:col-span-5">
                       <CurrentWeatherCard
@@ -290,10 +288,8 @@ export function App() {
                     </div>
                   </div>
 
-                  {/* Middle: 24-Hour Forecast */}
                   <HourlyForecast hourly={weatherData.hourly} unit={unit} />
 
-                  {/* Bottom: 7-Day Forecast */}
                   <SevenDayForecast daily={weatherData.daily} unit={unit} />
                 </motion.div>
               )}

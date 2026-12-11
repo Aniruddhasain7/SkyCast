@@ -1,7 +1,3 @@
-/**
- * LocalStorage persistence helpers for recent cities, temperature unit, and active location.
- */
-
 const KEYS = {
   RECENT_CITIES: 'skycast_recent_cities_v1',
   UNIT: 'skycast_unit_v1',
@@ -50,7 +46,6 @@ export function saveRecentCity(city) {
   try {
     window.localStorage.setItem(KEYS.RECENT_CITIES, JSON.stringify(updated));
   } catch {
-    // Ignore storage quota errors
   }
   return updated;
 }
@@ -62,7 +57,6 @@ export function removeRecentCity(cityKey) {
   try {
     window.localStorage.setItem(KEYS.RECENT_CITIES, JSON.stringify(updated));
   } catch {
-    // Ignore storage errors
   }
   return updated;
 }
@@ -72,7 +66,6 @@ export function clearRecentCities() {
   try {
     window.localStorage.removeItem(KEYS.RECENT_CITIES);
   } catch {
-    // Ignore storage errors
   }
   return [];
 }
@@ -88,7 +81,6 @@ export function saveUnitPreference(unit) {
   try {
     window.localStorage.setItem(KEYS.UNIT, unit);
   } catch {
-    // Ignore storage errors
   }
 }
 
@@ -110,6 +102,5 @@ export function saveLastCity(city) {
       window.localStorage.setItem(KEYS.LAST_CITY, JSON.stringify(city));
     }
   } catch {
-    // Ignore storage errors
   }
 }

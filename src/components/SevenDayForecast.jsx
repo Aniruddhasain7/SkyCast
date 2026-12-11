@@ -83,7 +83,6 @@ export default function SevenDayForecast({ daily, unit }) {
                 aria-expanded={isExpanded}
                 className="grid w-full grid-cols-12 items-center gap-2 px-3.5 py-3 text-left sm:gap-4 sm:px-4"
               >
-                {/* Day & Date */}
                 <div className="col-span-4 min-w-0 sm:col-span-3">
                   <p className="truncate text-sm font-semibold text-white">
                     {formatDayName(day.date, idx)}
@@ -91,7 +90,6 @@ export default function SevenDayForecast({ daily, unit }) {
                   <p className="text-[11px] text-slate-400">{formatShortDate(day.date)}</p>
                 </div>
 
-                {/* Condition Icon & Label */}
                 <div className="col-span-3 flex items-center gap-2 sm:col-span-3">
                   <WeatherIllustration weatherCode={day.weatherCode} isDay={true} size="sm" />
                   <div className="hidden min-w-0 md:block">
@@ -106,7 +104,6 @@ export default function SevenDayForecast({ daily, unit }) {
                   </div>
                 </div>
 
-                {/* Min - Range Bar - Max */}
                 <div className="col-span-4 flex items-center gap-2 sm:col-span-5 sm:gap-3">
                   <AnimatePresence mode="wait">
                     <motion.span
@@ -143,7 +140,6 @@ export default function SevenDayForecast({ daily, unit }) {
                   </AnimatePresence>
                 </div>
 
-                {/* Expand Chevron */}
                 <div className="col-span-1 flex justify-end">
                   <ChevronDown
                     className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${

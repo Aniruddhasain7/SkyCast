@@ -59,7 +59,6 @@ export default function WeatherIllustration({
           </linearGradient>
         </defs>
 
-        {/* CLEAR DAY */}
         {category === 'clear' && isDay && (
           <g>
             <circle
@@ -92,7 +91,6 @@ export default function WeatherIllustration({
           </g>
         )}
 
-        {/* CLEAR NIGHT */}
         {category === 'clear' && !isDay && (
           <g>
             <circle
@@ -127,7 +125,6 @@ export default function WeatherIllustration({
           </g>
         )}
 
-        {/* PARTLY CLOUDY */}
         {category === 'partly-cloudy' && (
           <g>
             {isDay ? (
@@ -161,7 +158,6 @@ export default function WeatherIllustration({
           </g>
         )}
 
-        {/* CLOUDY / OVERCAST */}
         {category === 'cloudy' && (
           <g>
             <g opacity="0.55" transform="translate(-10, -14) scale(0.85)">
@@ -173,7 +169,6 @@ export default function WeatherIllustration({
           </g>
         )}
 
-        {/* FOG */}
         {category === 'fog' && (
           <g>
             <g className="animate-float-cloud" opacity="0.88">
@@ -189,7 +184,6 @@ export default function WeatherIllustration({
           </g>
         )}
 
-        {/* DRIZZLE & RAIN */}
         {(category === 'drizzle' || category === 'rain') && (
           <g>
             <g className="animate-float-cloud">
@@ -215,7 +209,6 @@ export default function WeatherIllustration({
           </g>
         )}
 
-        {/* SNOW */}
         {category === 'snow' && (
           <g>
             <g className="animate-float-cloud">
@@ -235,7 +228,6 @@ export default function WeatherIllustration({
           </g>
         )}
 
-        {/* THUNDERSTORM */}
         {category === 'thunderstorm' && (
           <g>
             <g className="animate-float-cloud">

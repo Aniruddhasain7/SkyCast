@@ -1,7 +1,3 @@
-/**
- * Formatting and unit conversion utilities for live Open-Meteo data.
- */
-
 export function convertTemp(celsius, unit = 'celsius') {
   if (celsius === null || celsius === undefined || Number.isNaN(celsius)) return null;
   if (unit === 'fahrenheit') {
@@ -78,10 +74,6 @@ export function getPressureDescriptor(hpa) {
   return 'Steady normal';
 }
 
-/**
- * Parses Open-Meteo local ISO timestamp strings like "2026-12-11T14:00"
- * directly without shifting to the user's browser timezone.
- */
 export function parseLocalIsoParts(isoString) {
   if (!isoString || typeof isoString !== 'string') return null;
   const [datePart, timePart = '00:00'] = isoString.split('T');

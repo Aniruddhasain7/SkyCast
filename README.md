@@ -61,7 +61,7 @@ Skycast/
 ├── index.html
 ├── package.json
 ├── public/
-│   └── favicon.svg
+│   └── favicon.png
 └── src/
     ├── App.jsx
     ├── index.css

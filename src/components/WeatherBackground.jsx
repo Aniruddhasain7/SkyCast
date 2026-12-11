@@ -1,7 +1,6 @@
 import { getWeatherMeta } from '../utils/weatherCodes';
 import bgGalaxy from '../assets/bg-galaxy.jpg';
 
-// Deterministic particle configurations so render stays pure and smooth
 const RAIN_DROPS = Array.from({ length: 34 }, (_, i) => ({
   id: i,
   left: `${((i * 29) % 98) + 1}%`,
@@ -57,22 +56,18 @@ export default function WeatherBackground({ weatherCode = 0, isDay = true }) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030305]"
     >
-      {/* Crisp, unblurred galaxy background image */}
       <img
         src={bgGalaxy}
         alt=""
         className="absolute inset-0 h-full w-full object-cover object-center opacity-100"
       />
 
-      {/* Light dark scrim for text contrast without obscuring or blurring the background */}
       <div className="absolute inset-0 bg-black/25" />
 
-      {/* Clear Day Solar Halo */}
       {showSunGlow && (
         <div className="animate-sun-halo absolute -top-24 right-12 h-80 w-80 rounded-full bg-gradient-to-br from-amber-300/20 via-cyan-300/10 to-transparent blur-3xl" />
       )}
 
-      {/* Clear Night Twinkling Stars */}
       {showStars && (
         <div className="absolute inset-0">
           {STARS.map((star) => (
@@ -92,7 +87,6 @@ export default function WeatherBackground({ weatherCode = 0, isDay = true }) {
         </div>
       )}
 
-      {/* Drifting Atmospheric Clouds */}
       {showClouds && (
         <div className="absolute inset-0">
           {FLOATING_CLOUDS.map((cloud) => (
@@ -111,7 +105,6 @@ export default function WeatherBackground({ weatherCode = 0, isDay = true }) {
         </div>
       )}
 
-      {/* Fog / Mist Layers */}
       {showFog && (
         <div className="absolute inset-0">
           <div className="animate-fog absolute top-1/4 -left-16 h-48 w-[120%] rounded-full bg-slate-300/10 blur-3xl" />
@@ -122,7 +115,6 @@ export default function WeatherBackground({ weatherCode = 0, isDay = true }) {
         </div>
       )}
 
-      {/* Falling Rain Streaks */}
       {showRain && (
         <div className="absolute inset-0">
           {RAIN_DROPS.map((drop) => (
@@ -144,7 +136,6 @@ export default function WeatherBackground({ weatherCode = 0, isDay = true }) {
         </div>
       )}
 
-      {/* Falling Snow Flakes */}
       {showSnow && (
         <div className="absolute inset-0">
           {SNOW_FLAKES.map((flake) => (
@@ -163,7 +154,6 @@ export default function WeatherBackground({ weatherCode = 0, isDay = true }) {
         </div>
       )}
 
-      {/* Thunderstorm Lightning Flash Overlay */}
       {showLightning && (
         <div className="animate-lightning absolute inset-0 bg-gradient-to-b from-indigo-200/40 via-purple-300/15 to-transparent" />
       )}

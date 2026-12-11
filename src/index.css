@@ -20,9 +20,6 @@
   }
 }
 
-/* =========================================================
-   Black Glassmorphism Design Tokens (Sharp Unblurred Background)
-   ========================================================= */
 .glass-panel {
   background: linear-gradient(
     145deg,
@@ -52,7 +49,6 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-/* Subtle custom horizontal scrollbar for hourly timeline */
 .custom-scrollbar::-webkit-scrollbar {
   height: 6px;
   width: 6px;
@@ -72,11 +68,6 @@
   background: rgba(255, 255, 255, 0.34);
 }
 
-/* =========================================================
-   CSS Weather Animations
-   ========================================================= */
-
-/* Rotating sun rays */
 @keyframes rotateRays {
   from {
     transform: rotate(0deg);
@@ -110,7 +101,6 @@
   animation: pulseHalo 4.5s ease-in-out infinite;
 }
 
-/* Floating clouds */
 @keyframes floatCloud {
   0%,
   100% {
@@ -146,7 +136,6 @@
   animation: floatCloudDrift linear infinite;
 }
 
-/* Falling rain */
 @keyframes rainFall {
   0% {
     transform: translate3d(0, -24px, 0) rotate(12deg);
@@ -189,7 +178,6 @@
   animation: iconRainDrop 1.25s ease-in infinite;
 }
 
-/* Falling snow */
 @keyframes snowFall {
   0% {
     transform: translate3d(0, -16px, 0) rotate(0deg);
@@ -235,7 +223,6 @@
   animation: iconSnowFlake 2.3s ease-in-out infinite;
 }
 
-/* Weather-dependent background aurora & atmospheric effects */
 @keyframes auroraDrift {
   0%,
   100% {
@@ -307,7 +294,6 @@
   animation: fogDrift 11s ease-in-out infinite;
 }
 
-/* Loading skeleton shimmer */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -328,9 +314,6 @@
   animation: shimmer 1.8s infinite linear;
 }
 
-/* =========================================================
-   Respect Reduced Motion Preferences
-   ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   .animate-sun-rays,
   .animate-sun-halo,

@@ -14,7 +14,6 @@ export default function HourlyForecast({ hourly, unit }) {
   const maxTemp = temps.length ? Math.max(...temps) : 10;
   const tempRange = Math.max(1, maxTemp - minTemp);
 
-  // Build smooth SVG sparkline points across 24 hours
   const svgWidth = 720;
   const svgHeight = 58;
   const padY = 12;
@@ -84,7 +83,6 @@ export default function HourlyForecast({ hourly, unit }) {
         </div>
       </div>
 
-      {/* Temperature Trend Sparkline */}
       <div className="mb-4 overflow-hidden rounded-2xl border border-white/8 bg-white/[0.025] px-3 py-2">
         <div className="mb-1 flex items-center justify-between text-[11px] text-slate-400">
           <span>24h Temperature Curve</span>
@@ -133,7 +131,6 @@ export default function HourlyForecast({ hourly, unit }) {
         </svg>
       </div>
 
-      {/* Horizontal Hourly Cards */}
       <div
         ref={scrollRef}
         className="custom-scrollbar flex gap-3 overflow-x-auto pb-2"

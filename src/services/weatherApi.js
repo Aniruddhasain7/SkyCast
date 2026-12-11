@@ -1,8 +1,3 @@
-/**
- * Open-Meteo Geocoding & Forecast API client.
- * All data returned comes directly from live Open-Meteo endpoints.
- */
-
 const GEOCODING_ENDPOINT = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_ENDPOINT = 'https://api.open-meteo.com/v1/forecast';
 const REVERSE_GEOCODE_ENDPOINT = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
@@ -34,7 +29,6 @@ async function fetchJson(url, signal) {
       const errBody = await response.json();
       detail = errBody?.reason ? ` (${errBody.reason})` : '';
     } catch {
-      // Ignore JSON parse errors on error bodies
     }
     throw new WeatherApiError(
       `Weather service responded with status ${response.status}${detail}.`,
@@ -45,9 +39,6 @@ async function fetchJson(url, signal) {
   return response.json();
 }
 
-/**
- * Searches cities by name via Open-Meteo Geocoding API.
- */
 export async function searchCities(query, signal) {
   const trimmed = query.trim();
   if (trimmed.length < 2) return [];
@@ -75,10 +66,6 @@ export async function searchCities(query, signal) {
   }));
 }
 
-/**
- * Attempts a lightweight client reverse-geocode for browser coordinates.
- * Falls back gracefully to coordinates/timezone if offline or unavailable.
- */
 export async function reverseGeocodeLocation(latitude, longitude, signal) {
   try {
     const params = new URLSearchParams({
@@ -118,9 +105,6 @@ export async function reverseGeocodeLocation(latitude, longitude, signal) {
   }
 }
 
-/**
- * Fetches live current, hourly, and 7-day daily weather from Open-Meteo Forecast API.
- */
 export async function fetchWeatherForecast(location, signal) {
   if (
     !location ||
@@ -188,7 +172,6 @@ export async function fetchWeatherForecast(location, signal) {
 function normalizeForecastResponse(raw, location) {
   const { current, hourly, daily } = raw;
 
-  // Match current hour prefix (e.g. "2026-12-11T11") in hourly timestamps
   const currentHourPrefix = typeof current.time === 'string' ? current.time.slice(0, 13) : '';
   const hourlyTimes = Array.isArray(hourly.time) ? hourly.time : [];
   let startHourIndex = hourlyTimes.findIndex((t) => t.startsWith(currentHourPrefix));

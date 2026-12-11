@@ -12,7 +12,6 @@ export default function SunCycleCard({ sunrise, sunset, currentTime }) {
   const clampedProgress = Math.max(0, Math.min(1, rawProgress));
   const isDaytime = nowMins >= sunriseMins && nowMins <= sunsetMins;
 
-  // Semicircle arc math: center (130, 100), radius 90, angle from PI (left) to 0 (right)
   const cx = 130;
   const cy = 100;
   const r = 86;
@@ -54,7 +53,6 @@ export default function SunCycleCard({ sunrise, sunset, currentTime }) {
         </span>
       </div>
 
-      {/* Solar Arc Visualization */}
       <div className="my-3 flex items-center justify-center">
         <svg viewBox="0 0 260 116" className="w-full max-w-[260px] overflow-visible">
           <defs>
@@ -65,7 +63,6 @@ export default function SunCycleCard({ sunrise, sunset, currentTime }) {
             </linearGradient>
           </defs>
 
-          {/* Horizon baseline */}
           <line
             x1="22"
             y1="100"
@@ -76,7 +73,6 @@ export default function SunCycleCard({ sunrise, sunset, currentTime }) {
             strokeDasharray="4 4"
           />
 
-          {/* Background semicircle */}
           <path
             d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
             fill="none"
@@ -85,7 +81,6 @@ export default function SunCycleCard({ sunrise, sunset, currentTime }) {
             strokeLinecap="round"
           />
 
-          {/* Progress arc */}
           {isDaytime && (
             <path
               d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${sunX} ${sunY}`}
@@ -96,11 +91,9 @@ export default function SunCycleCard({ sunrise, sunset, currentTime }) {
             />
           )}
 
-          {/* Horizon anchor dots */}
           <circle cx={cx - r} cy={cy} r="4" fill="#fbbf24" opacity="0.7" />
           <circle cx={cx + r} cy={cy} r="4" fill="#a855f7" opacity="0.7" />
 
-          {/* Sun marker */}
           {isDaytime ? (
             <g>
               <circle cx={sunX} cy={sunY} r="12" fill="#fbbf24" opacity="0.22" />
@@ -126,7 +119,6 @@ export default function SunCycleCard({ sunrise, sunset, currentTime }) {
         </svg>
       </div>
 
-      {/* Sunrise & Sunset timestamps */}
       <div className="grid grid-cols-2 gap-3">
         <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
