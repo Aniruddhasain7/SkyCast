@@ -2,19 +2,25 @@
 
 A modern, responsive, dark-glassmorphism weather application built with **React 19**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide Icons**, powered by live **Open-Meteo** Geocoding and Forecast APIs.
 
+---
+
 ## Live Demo
 
 <p align="center">
-  <a href="https://your-live-demo-url.com">
+  <a href="https://skycast5.vercel.app/">
     <img src="https://img.shields.io/badge/Live%20Demo-Open%20SkyCast-06b6d4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo" />
   </a>
 </p>
+
+---
 
 ## App Preview
 
 <p align="center">
   <img src="./screenshot/preview.png" alt="SkyCast Dashboard Preview" />
 </p>
+
+---
 
 ## Features
 
@@ -31,6 +37,8 @@ A modern, responsive, dark-glassmorphism weather application built with **React 
   - Framer Motion dashboard entrances, staggered metric cards, layout transitions, button feedback, and temperature transitions wrapped in `<MotionConfig reducedMotion="user">`.
   - Pure CSS animated weather illustrations and ambient background effects (floating clouds, rotating sun rays, falling rain, falling snow, fog drift, twinkling stars, and storm flashes) respecting `@media (prefers-reduced-motion: reduce)`.
 
+---  
+
 ## Tech Stack
 
 - **Framework**: React 19 + Vite 8
@@ -41,6 +49,8 @@ A modern, responsive, dark-glassmorphism weather application built with **React 
   - [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
   - [Open-Meteo Weather Forecast API](https://open-meteo.com/en/docs)
   - BigDataCloud Reverse Geocoding Client API (no key required, optional fallback for browser coordinates)
+
+---
 
 ## Project Structure
 
@@ -75,6 +85,8 @@ Skycast/
         ├── storage.js
         └── weatherCodes.js
 ```
+
+---
 
 ## Getting Started
 
